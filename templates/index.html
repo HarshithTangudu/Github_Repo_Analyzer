@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repository Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>GitHub Repository Analyzer</h1>
+            <p>Instant architectural insights for any public repository.</p>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input type="text" id="repoUrl" placeholder="https://github.com/owner/repo" autocomplete="off">
+                <button id="analyzeBtn" onclick="analyzeRepo()">
+                    <span id="btnText">Analyze</span>
+                    <span id="loader" class="loader hidden"></span>
+                </button>
+            </div>
+            <div id="errorMsg" class="error-msg hidden"></div>
+
+            <div id="results" class="results-container hidden">
+                <div class="header-card">
+                    <h2 id="repoName">owner/repo</h2>
+                    <span id="projectType" class="badge">Project Type</span>
+                    <span id="architecture" class="badge secondary">Architecture</span>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Tech Stack</h3>
+                        <div id="techStack" class="tags"></div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Strengths</h3>
+                        <ul id="strengthsList" class="icon-list success"></ul>
+                    </div>
+                    <div class="card">
+                        <h3>Improvements</h3>
+                        <ul id="improvementsList" class="icon-list warning"></ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Local Static Analysis</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
